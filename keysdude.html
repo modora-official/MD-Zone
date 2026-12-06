@@ -1,1 +1,201 @@
-// File baru
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Key</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#0b0e14',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#0b0e14] text-slate-200 min-h-screen w-full flex flex-col items-center justify-center p-6 m-0 select-none overflow-hidden relative font-sans">
+
+    <!-- Subtle Ambient Background Glow (No boxes, cards, or borders) -->
+    <div class="pointer-events-none fixed inset-0 flex items-center justify-center overflow-hidden">
+        <div class="w-[34rem] h-[34rem] rounded-full bg-indigo-500/[0.06] blur-[120px]"></div>
+    </div>
+
+    <!-- Main Centered Content Container (Completely Transparent, Borderless, Outlineless) -->
+    <main class="relative z-10 flex flex-col items-center justify-center text-center max-w-full bg-transparent border-0 outline-none">
+        
+        <!-- Status Label -->
+        <span class="text-xs sm:text-sm font-semibold uppercase tracking-[0.28em] text-slate-400 mb-5">
+            LOGIN KEY
+        </span>
+
+        <!-- Clickable Login Key Text -->
+        <div 
+            id="keyDisplay" 
+            role="button"
+            tabindex="0"
+            aria-label="Copy Login Key"
+            class="group cursor-pointer bg-transparent border-0 outline-none focus:outline-none active:outline-none px-4 py-2 rounded-xl transition-transform duration-200 active:scale-[0.98]"
+        >
+            <p 
+                id="loginKeyText" 
+                class="font-mono font-bold text-xl sm:text-3xl md:text-4xl lg:text-[2.65rem] tracking-[0.08em] sm:tracking-[0.12em] text-white group-hover:text-indigo-300 transition-colors duration-200 break-all sm:break-normal select-all"
+            >B7A879BBDA5A473B909FB7E8BFAEC071</p>
+        </div>
+
+        <!-- 1-Click Copy Button (Zero borders, zero outlines, smooth feedback) -->
+        <div class="mt-7">
+            <button 
+                id="copyBtn" 
+                type="button"
+                class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white font-medium text-sm sm:text-base tracking-wide transition-all duration-200 border-0 outline-none focus:outline-none focus:ring-0 active:outline-none shadow-lg shadow-indigo-950/50 cursor-pointer"
+            >
+                <!-- Copy Icon -->
+                <svg id="copyIcon" class="w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+
+                <!-- Checkmark Icon (Hidden by default) -->
+                <svg id="checkIcon" class="w-4 h-4 sm:w-5 sm:h-5 hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+
+                <span id="btnLabel">Copy Key</span>
+            </button>
+        </div>
+
+        <!-- Helper Instruction -->
+        <p id="helperText" class="mt-5 text-xs sm:text-sm text-slate-500 tracking-wide transition-colors duration-200">
+            Click the key or button to copy
+        </p>
+
+    </main>
+
+    <script>
+        (function () {
+            const LOGIN_KEY = "B7A879BBDA5A473B909FB7E8BFAEC071";
+            
+            const keyDisplay = document.getElementById("keyDisplay");
+            const copyBtn = document.getElementById("copyBtn");
+            const btnLabel = document.getElementById("btnLabel");
+            const copyIcon = document.getElementById("copyIcon");
+            const checkIcon = document.getElementById("checkIcon");
+            const helperText = document.getElementById("helperText");
+
+            let resetTimeout = null;
+
+            /**
+             * Copies text to clipboard using modern Clipboard API with
+             * an automatic textarea + execCommand('copy') fallback for local files & iframes.
+             */
+            async function copyToClipboard(text) {
+                let copied = false;
+
+                // Try modern Clipboard API first
+                if (navigator.clipboard && window.isSecureContext) {
+                    try {
+                        await navigator.clipboard.writeText(text);
+                        copied = true;
+                    } catch (err) {
+                        copied = false;
+                    }
+                }
+
+                // Fallback method using hidden textarea and execCommand
+                if (!copied) {
+                    const textArea = document.createElement("textarea");
+                    textArea.value = text;
+                    textArea.style.position = "fixed";
+                    textArea.style.top = "-9999px";
+                    textArea.style.left = "-9999px";
+                    textArea.style.opacity = "0";
+                    textArea.setAttribute("readonly", "");
+                    document.body.appendChild(textArea);
+                    textArea.focus();
+                    textArea.select();
+
+                    try {
+                        copied = document.execCommand("copy");
+                    } catch (err) {
+                        copied = false;
+                    }
+
+                    document.body.removeChild(textArea);
+                }
+
+                return copied;
+            }
+
+            /**
+             * Updates the UI to provide immediate emerald-green visual confirmation
+             */
+            function showCopiedFeedback() {
+                if (resetTimeout) {
+                    clearTimeout(resetTimeout);
+                }
+
+                // Switch button styling to emerald green
+                copyBtn.classList.remove("bg-indigo-600", "hover:bg-indigo-500", "shadow-indigo-950/50");
+                copyBtn.classList.add("bg-emerald-600", "hover:bg-emerald-500", "shadow-emerald-950/50");
+
+                // Swap icons and update text
+                copyIcon.classList.add("hidden");
+                checkIcon.classList.remove("hidden");
+                btnLabel.textContent = "Copied!";
+
+                // Update helper text subtly
+                helperText.textContent = "Login key copied to clipboard";
+                helperText.classList.remove("text-slate-500");
+                helperText.classList.add("text-emerald-400");
+
+                // Revert back after 2 seconds
+                resetTimeout = setTimeout(() => {
+                    copyBtn.classList.remove("bg-emerald-600", "hover:bg-emerald-500", "shadow-emerald-950/50");
+                    copyBtn.classList.add("bg-indigo-600", "hover:bg-indigo-500", "shadow-indigo-950/50");
+
+                    checkIcon.classList.add("hidden");
+                    copyIcon.classList.remove("hidden");
+                    btnLabel.textContent = "Copy Key";
+
+                    helperText.textContent = "Click the key or button to copy";
+                    helperText.classList.remove("text-emerald-400");
+                    helperText.classList.add("text-slate-500");
+                }, 2000);
+            }
+
+            /**
+             * Handles the 1-click copy action
+             */
+            async function handleCopy() {
+                await copyToClipboard(LOGIN_KEY);
+                showCopiedFeedback();
+            }
+
+            // Event Listeners for 1-click copy on both button and key text
+            copyBtn.addEventListener("click", handleCopy);
+            keyDisplay.addEventListener("click", handleCopy);
+
+            // Keyboard accessibility (Enter / Space on the key text)
+            keyDisplay.addEventListener("keydown", (event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    handleCopy();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
