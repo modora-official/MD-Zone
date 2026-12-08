@@ -1,32 +1,13 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
-    <script>
-        (function() {
-            var userLang = navigator.language || navigator.userLanguage;
-            var targetLang = userLang.split('-')[0];
-            var currentLang = 'id';
-            if (targetLang !== currentLang) {
-                var cookieStr = "googtrans=/" + currentLang + "/" + targetLang;
-                document.cookie = cookieStr + "; path=/; domain=" + window.location.hostname;
-                document.cookie = cookieStr + "; path=/";
-            }
-        })();
-        function googleTranslateElementInit() {
-            new google.translate.TranslateElement({
-                pageLanguage: 'id',
-                autoDisplay: false
-            }, 'google_translate_element');
-        }
-    </script>
-    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-
     <script src="../../../../../mdads.js"></script>
     <script>if(typeof renderModoraAd === 'function') renderModoraAd(1);</script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Plants vs. Zombies™ MOD APK V3.16.0 - MODORA Official</title>
+    <title>Plants vs. Zombies™ MOD APK V3.19.0 - MODORA Official</title>
+    <link rel="icon" type="image/png" href="https://modorazone.com/modorazone.png">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -40,14 +21,25 @@
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-main); outline: none; -webkit-tap-highlight-color: transparent; }
         html, body { width: 100%; overflow-x: hidden; scroll-behavior: smooth; background-color: var(--bg-body); color: var(--text-main); }
         body { padding-top: calc(var(--header-h) + 15px); padding-bottom: calc(env(safe-area-inset-bottom, 20px) + 30px); }
-        
-        .skiptranslate, #goog-gt-tt, .goog-te-banner-frame { display: none !important; }
-        body { top: 0px !important; }
-        #google_translate_element { display: none !important; }
 
         #mainView { width: 100%; padding: 0 24px; margin: 0 auto; max-width: 600px; animation: appEntry 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
         @keyframes appEntry { 0% { opacity: 0; transform: translateY(15px); } 100% { opacity: 1; transform: translateY(0); } }
         
+        /* Loading Custom Animation */
+        @keyframes scanline { 0% { left: -100%; } 100% { left: 200%; } }
+        @keyframes pulseText { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        
+        /* Utility class to completely block native link behaviors/previews */
+        .no-select-dl {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
         .ad-box { width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 25px 0; overflow-x: auto; scrollbar-width: none; background: rgba(0,0,0,0.15); border-radius: 12px; padding: 10px 0; border: 1px dashed var(--border); }
         .ad-box::-webkit-scrollbar { display: none; }
 
@@ -108,12 +100,11 @@
     </style>
 </head>
 <body>
-    <div id="google_translate_element"></div>
 
     <header>
         <a href="../../../../../" class="btn-back"><i class="fa-solid fa-angle-left"></i></a>
         <div class="header-title">App Detail</div>
-        <a href="https://modorazone.com/telegram" class="btn-tele"><i class="fa-brands fa-telegram"></i></a>
+        <a href="../../../../../telegram" class="btn-tele"><i class="fa-brands fa-telegram"></i></a>
     </header>
 
     <div id="mainView">
@@ -125,7 +116,7 @@
         <div class="app-header-detail">
             <img src="https://play-lh.googleusercontent.com/FGB00L2-aGHPAiRJPxbC3Th_KEaGvVroVF-tPSf_1Unh9kzzY-al4mp1yJT16I16FuLK6oJ-3H-KrVgTrg3ABFc" class="app-icon-detail" alt="Icon">
             <div class="app-meta-detail">
-                <h1>Plants vs. Zombies™ MOD APK V3.16.0</h1>
+                <h1>Plants vs. Zombies™ MOD APK V3.19.0</h1>
                 <div class="app-dev-detail">ELECTRONIC ARTS</div>
                 <div class="badge-mod"><i class="fa-solid fa-screwdriver-wrench"></i> 100% MOD</div>
             </div>
@@ -133,35 +124,35 @@
         
         <div class="mini-actions">
             <a href="javascript:void(0)" onclick="scrollToDownload(event)" class="btn-mini"><i class="fa-solid fa-download"></i><span>Download</span></a>
-            <a href="https://play.google.com/store/apps/details?id=com.ea.game.pvzfree_row&hl=en" target="_blank" class="btn-mini"><i class="fa-brands fa-google-play"></i><span>Play Store</span></a>
-            <div class="btn-mini" onclick="shareApp()"><i class="fa-solid fa-share-nodes"></i><span>Bagikan</span></div>
+            <a href="https://play.google.com/store/apps/details?id=com.ea.game.pvzfree_row" target="_blank" class="btn-mini"><i class="fa-brands fa-google-play"></i><span>Play Store</span></a>
+            <div class="btn-mini" onclick="shareApp()"><i class="fa-solid fa-share-nodes"></i><span>Share</span></div>
         </div>
         
-        <div class="section-title"><i class="fa-solid fa-star"></i> Fitur MOD</div>
+        <div class="section-title"><i class="fa-solid fa-star"></i> MOD Features</div>
         <div class="mod-feature-grid">
-            <div class="mod-feat-card"><i class="fa-solid fa-circle-check"></i> <span>New Update</span></div><div class="mod-feat-card"><i class="fa-solid fa-circle-check"></i> <span>Mod Menu Apk</span></div><div class="mod-feat-card"><i class="fa-solid fa-circle-check"></i> <span>Unlimited Suns</span></div><div class="mod-feat-card"><i class="fa-solid fa-circle-check"></i> <span>Unlimited Coins</span></div>
+            <div class="mod-feat-card"><i class="fa-solid fa-circle-check"></i> <span>New Update</span></div><div class="mod-feat-card"><i class="fa-solid fa-circle-check"></i> <span>FREE Purchase In-App</span></div><div class="mod-feat-card"><i class="fa-solid fa-circle-check"></i> <span>Unlimited Coin</span></div><div class="mod-feat-card"><i class="fa-solid fa-circle-check"></i> <span>No Ads</span></div><div class="mod-feat-card"><i class="fa-solid fa-circle-check"></i> <span>Unlimited Sun</span></div>
         </div>
         
-        <div class="section-title"><i class="fa-solid fa-images"></i> Screenshot</div>
+        <div class="section-title"><i class="fa-solid fa-images"></i> Screenshots</div>
         <div class="ss-scroll">
-            <img src="https://play-lh.googleusercontent.com/SUA8ipcZiQYUSn3vfSJFxEzVMHk-pgyywvYyygvDROzxkKrk1JSmOOU4Ye7hxqKegWm_cqOy8fj4OnHZOQFy_Q" class="ss-img" alt="MODORA Official" loading="lazy">
-                            <img src="https://play-lh.googleusercontent.com/YPnXWbfxQwBWCPeZSbc_lRsUa0hgDdm1yShAbIU5upWuCc4zOX9_0jN4D66xlJlURmlShPbTBeNP-JvSRqAwOOE" class="ss-img" alt="MODORA Official" loading="lazy">
-                            <img src="https://play-lh.googleusercontent.com/ywuTrZUKtsQsXyVvaL6yG-7Qx362Ec1Z0kD7S_k5kcBspzydpWsJiUCRKXbU1VPS9UZ0uUkqpCqdQQCNWlp-" class="ss-img" alt="MODORA Official" loading="lazy">
-                            <img src="https://play-lh.googleusercontent.com/iNzaiiJbyk-f2_fi_ggLH0zIrBKwCwID0LpJOztmfsUd0WUweXUdMXAnOeHHY7Xr5PkkQEfbd5bnOwYzZvD6Mw" class="ss-img" alt="MODORA Official" loading="lazy">
-                            <img src="https://play-lh.googleusercontent.com/PlepD7prNjXkQB7viMBi6MFP86HqSWtiZ9cuXsKEwKOnr7GFG-Ws93ip-dBKWRAlaElNNnjtEfNZ4gVWgvB71_Q" class="ss-img" alt="MODORA Official" loading="lazy">
-                            <img src="https://play-lh.googleusercontent.com/qedynmRoNKKH0LdYMe1S1oMEkIsZ3xyIhCS_iojtDcR95zCDQZJb0eD6GnDXukNnuh0WFJzR0mLRNfB6pTQCBg" class="ss-img" alt="MODORA Official" loading="lazy">
-                            <img src="https://play-lh.googleusercontent.com/SUA8ipcZiQYUSn3vfSJFxEzVMHk-pgyywvYyygvDROzxkKrk1JSmOOU4Ye7hxqKegWm_cqOy8fj4OnHZOQFy_Q" class="ss-img" alt="MODORA Official" loading="lazy">
-                            <img src="https://play-lh.googleusercontent.com/YPnXWbfxQwBWCPeZSbc_lRsUa0hgDdm1yShAbIU5upWuCc4zOX9_0jN4D66xlJlURmlShPbTBeNP-JvSRqAwOOE" class="ss-img" alt="MODORA Official" loading="lazy">
-                            <img src="https://play-lh.googleusercontent.com/ywuTrZUKtsQsXyVvaL6yG-7Qx362Ec1Z0kD7S_k5kcBspzydpWsJiUCRKXbU1VPS9UZ0uUkqpCqdQQCNWlp-" class="ss-img" alt="MODORA Official" loading="lazy">
-                            <img src="https://play-lh.googleusercontent.com/iNzaiiJbyk-f2_fi_ggLH0zIrBKwCwID0LpJOztmfsUd0WUweXUdMXAnOeHHY7Xr5PkkQEfbd5bnOwYzZvD6Mw" class="ss-img" alt="MODORA Official" loading="lazy">
-                            <img src="https://play-lh.googleusercontent.com/PlepD7prNjXkQB7viMBi6MFP86HqSWtiZ9cuXsKEwKOnr7GFG-Ws93ip-dBKWRAlaElNNnjtEfNZ4gVWgvB71_Q" class="ss-img" alt="MODORA Official" loading="lazy">
-                            <img src="https://play-lh.googleusercontent.com/qedynmRoNKKH0LdYMe1S1oMEkIsZ3xyIhCS_iojtDcR95zCDQZJb0eD6GnDXukNnuh0WFJzR0mLRNfB6pTQCBg" class="ss-img" alt="MODORA Official" loading="lazy">
-                            <img src="https://play-lh.googleusercontent.com/SUA8ipcZiQYUSn3vfSJFxEzVMHk-pgyywvYyygvDROzxkKrk1JSmOOU4Ye7hxqKegWm_cqOy8fj4OnHZOQFy_Q" class="ss-img" alt="MODORA Official" loading="lazy">
-                            <img src="https://play-lh.googleusercontent.com/YPnXWbfxQwBWCPeZSbc_lRsUa0hgDdm1yShAbIU5upWuCc4zOX9_0jN4D66xlJlURmlShPbTBeNP-JvSRqAwOOE" class="ss-img" alt="MODORA Official" loading="lazy">
-                            <img src="https://play-lh.googleusercontent.com/ywuTrZUKtsQsXyVvaL6yG-7Qx362Ec1Z0kD7S_k5kcBspzydpWsJiUCRKXbU1VPS9UZ0uUkqpCqdQQCNWlp-" class="ss-img" alt="MODORA Official" loading="lazy">
-                            <img src="https://play-lh.googleusercontent.com/iNzaiiJbyk-f2_fi_ggLH0zIrBKwCwID0LpJOztmfsUd0WUweXUdMXAnOeHHY7Xr5PkkQEfbd5bnOwYzZvD6Mw" class="ss-img" alt="MODORA Official" loading="lazy">
-                            <img src="https://play-lh.googleusercontent.com/PlepD7prNjXkQB7viMBi6MFP86HqSWtiZ9cuXsKEwKOnr7GFG-Ws93ip-dBKWRAlaElNNnjtEfNZ4gVWgvB71_Q" class="ss-img" alt="MODORA Official" loading="lazy">
-                            <img src="https://play-lh.googleusercontent.com/qedynmRoNKKH0LdYMe1S1oMEkIsZ3xyIhCS_iojtDcR95zCDQZJb0eD6GnDXukNnuh0WFJzR0mLRNfB6pTQCBg" class="ss-img" alt="MODORA Official" loading="lazy">
+            <img src="https://play-lh.googleusercontent.com/a3yJfEvDBKHAuCiareO3xPOLkiALpzYHbRjxjiMxS1YJsocbt0T4AO2DIDJrZ_Dl6966yRcc6M2QLHoA1oBXhao" class="ss-img" alt="MODORA Official" loading="lazy">
+                            <img src="https://play-lh.googleusercontent.com/G9UXGmyL47XVLwTf96MY1r2Lg5y9iIVmN5hP4bsu7vxEdEqGX6Hto6BN3GXcBQk9EVRZiOFIhyRIN_3HTIAcUg" class="ss-img" alt="MODORA Official" loading="lazy">
+                            <img src="https://play-lh.googleusercontent.com/bkX8fyapc2N_J6VRZVOINRP7vdD9X-OGIRm6yJCfzRG2SzULAbMNf9oq2uUuowtDa8Em0YPQUUN6-tlrcalG" class="ss-img" alt="MODORA Official" loading="lazy">
+                            <img src="https://play-lh.googleusercontent.com/-wsdnqxHjoae8Tve6a6N2LOhY2gSYMEoLUiwXbHXAsvii3wovCLKqg3w8z7uSKYDJN_OsqaVXFRgsmSlbFZLtjQ" class="ss-img" alt="MODORA Official" loading="lazy">
+                            <img src="https://play-lh.googleusercontent.com/GZUGfAy9qEcdcT3EwooXZW0qirrSxYfI0M6BcibC3PiG38-FKVg8tulOmoogHl6z48ds9xt8taiV-rt4QKI0hbE" class="ss-img" alt="MODORA Official" loading="lazy">
+                            <img src="https://play-lh.googleusercontent.com/7gvX0kqyyrs7P6y1pBWtS2ye5sh0VLgxCa6ruJ81yTjmJyRxYAMUMt2iCN5Gg80sDw0BYiUkpUeiW5jer8D_7No" class="ss-img" alt="MODORA Official" loading="lazy">
+                            <img src="https://play-lh.googleusercontent.com/a3yJfEvDBKHAuCiareO3xPOLkiALpzYHbRjxjiMxS1YJsocbt0T4AO2DIDJrZ_Dl6966yRcc6M2QLHoA1oBXhao" class="ss-img" alt="MODORA Official" loading="lazy">
+                            <img src="https://play-lh.googleusercontent.com/G9UXGmyL47XVLwTf96MY1r2Lg5y9iIVmN5hP4bsu7vxEdEqGX6Hto6BN3GXcBQk9EVRZiOFIhyRIN_3HTIAcUg" class="ss-img" alt="MODORA Official" loading="lazy">
+                            <img src="https://play-lh.googleusercontent.com/bkX8fyapc2N_J6VRZVOINRP7vdD9X-OGIRm6yJCfzRG2SzULAbMNf9oq2uUuowtDa8Em0YPQUUN6-tlrcalG" class="ss-img" alt="MODORA Official" loading="lazy">
+                            <img src="https://play-lh.googleusercontent.com/-wsdnqxHjoae8Tve6a6N2LOhY2gSYMEoLUiwXbHXAsvii3wovCLKqg3w8z7uSKYDJN_OsqaVXFRgsmSlbFZLtjQ" class="ss-img" alt="MODORA Official" loading="lazy">
+                            <img src="https://play-lh.googleusercontent.com/GZUGfAy9qEcdcT3EwooXZW0qirrSxYfI0M6BcibC3PiG38-FKVg8tulOmoogHl6z48ds9xt8taiV-rt4QKI0hbE" class="ss-img" alt="MODORA Official" loading="lazy">
+                            <img src="https://play-lh.googleusercontent.com/7gvX0kqyyrs7P6y1pBWtS2ye5sh0VLgxCa6ruJ81yTjmJyRxYAMUMt2iCN5Gg80sDw0BYiUkpUeiW5jer8D_7No" class="ss-img" alt="MODORA Official" loading="lazy">
+                            <img src="https://play-lh.googleusercontent.com/a3yJfEvDBKHAuCiareO3xPOLkiALpzYHbRjxjiMxS1YJsocbt0T4AO2DIDJrZ_Dl6966yRcc6M2QLHoA1oBXhao" class="ss-img" alt="MODORA Official" loading="lazy">
+                            <img src="https://play-lh.googleusercontent.com/G9UXGmyL47XVLwTf96MY1r2Lg5y9iIVmN5hP4bsu7vxEdEqGX6Hto6BN3GXcBQk9EVRZiOFIhyRIN_3HTIAcUg" class="ss-img" alt="MODORA Official" loading="lazy">
+                            <img src="https://play-lh.googleusercontent.com/bkX8fyapc2N_J6VRZVOINRP7vdD9X-OGIRm6yJCfzRG2SzULAbMNf9oq2uUuowtDa8Em0YPQUUN6-tlrcalG" class="ss-img" alt="MODORA Official" loading="lazy">
+                            <img src="https://play-lh.googleusercontent.com/-wsdnqxHjoae8Tve6a6N2LOhY2gSYMEoLUiwXbHXAsvii3wovCLKqg3w8z7uSKYDJN_OsqaVXFRgsmSlbFZLtjQ" class="ss-img" alt="MODORA Official" loading="lazy">
+                            <img src="https://play-lh.googleusercontent.com/GZUGfAy9qEcdcT3EwooXZW0qirrSxYfI0M6BcibC3PiG38-FKVg8tulOmoogHl6z48ds9xt8taiV-rt4QKI0hbE" class="ss-img" alt="MODORA Official" loading="lazy">
+                            <img src="https://play-lh.googleusercontent.com/7gvX0kqyyrs7P6y1pBWtS2ye5sh0VLgxCa6ruJ81yTjmJyRxYAMUMt2iCN5Gg80sDw0BYiUkpUeiW5jer8D_7No" class="ss-img" alt="MODORA Official" loading="lazy">
                             
         </div>        
 
@@ -169,51 +160,50 @@
             <script>if(typeof renderModoraAd === 'function') renderModoraAd(3);</script>
         </div>        
 
-        <div class="section-title"><i class="fa-solid fa-circle-info"></i> Deskripsi</div>
+        <div class="section-title"><i class="fa-solid fa-circle-info"></i> Description</div>
         <div class="desc-box">
-            <p>Game ini mencakup pembelian opsional dalam game dengan mata uang virtual yang bisa digunakan untuk memperoleh item virtual dalam game.</p>
+            <p>Game ini menyertakan pembelian dalam game opsional berupa mata uang virtual yang dapat digunakan untuk mendapatkan item virtual dalam game.</p>
                         
+                        <p>Bersiaplah untuk mengotori tanaman Anda karena segerombolan zombie yang suka bersenang-senang akan menyerbu rumah Anda. Gunakan persenjataan Anda yang terdiri dari 49 tanaman pembasmi zombie — Peashooter, Wall-nut, Cherry bomb, dan banyak lagi — untuk menghancurkan 26 jenis zombie sebelum mereka mendobrak pintu Anda.</p>
                         
-                        <p>Bersiaplah untuk memupuk tanamanmu karena segerombolan zombi pencinta keseruan akan menyerbu rumahmu. Gunakan persenjataan yang berupa 49 tanaman pembasmi zombi — Peashooter, Wall-nut, Cherry bomb, dan banyak lagi — untuk membinasakan 26 jenis zombi sebelum mereka mendobrak pintumu.</p>
+                        <p>Aplikasi ini menawarkan pembelian dalam aplikasi. Anda dapat menonaktifkan pembelian dalam aplikasi menggunakan pengaturan perangkat Anda.</p>
                         
-                        <p>Aplikasi ini menawarkan pembelian dalam aplikasi. Kamu bisa menonaktifkan pembelian dalam aplikasi menggunakan pengaturan perangkatmu</p>
+                        <p>PEMENANG LEBIH DARI 30 PENGHARGAAN GAME OF THE YEAR*</p>
                         
-                        <p>PEMENANG LEBIH DARI 30 PENGHARGAAN GAME TAHUNAN TERBAIK*</p>
+                        <p>50 LEVEL SERU</p>
+                        <p>Taklukkan semua 50 level mode Petualangan — melalui siang, malam, kabut, di kolam renang, di atap, dan banyak lagi. Plus, hadapi gelombang zombie yang terus menerus selama Anda bisa dengan mode Bertahan Hidup!</p>
                         
-                        <p>50 LEVEL SERU ABIS</p>
-                        <p>Taklukkan ke-50 level mode Petualangan — siang, malam, kabut, di kolam renang, di atap, dan banyak lagi. Plus, tangkis gelombang zombi berkelanjutan selama mungkin dengan mode Survival!</p>
+                        <p>BUKAN HANTU BIASA</p>
+                        <p>Lawan zombie pelompat galah, penyelam snorkel, zombie berkepala ember, dan 26 zombie seru lainnya. Masing-masing memiliki keahlian khusus, jadi Anda perlu berpikir cepat dan menanam lebih cepat untuk melawan mereka semua.</p>
                         
-                        <p>BUKAN SETAN KUBUR BIASA</p>
-                        <p>Bertempur melawan zombi pelompat galah, zombi snorkeling, kepala ember, dan 26 zombi seru lainnya. Masing-masing memiliki keahlian spesial sendiri, jadi kamu harus berpikir cepat dan menanam lebih cepat untuk melawan mereka semua.</p>
+                        <p>LEBIH CERDAS DARI ZOMBIE BIASA</p>
+                        <p>Hati-hati dalam menggunakan persediaan tanaman dan benih Anda yang terbatas. Zombie sangat menyukai otak sehingga mereka akan melompat, berlari, menari, berenang, dan bahkan memakan tanaman untuk masuk ke rumah Anda. Buka Almanak untuk mempelajari lebih lanjut tentang semua zombie dan tanaman untuk membantu merencanakan strategi Anda.</p>
                         
-                        <p>LEBIH PINTAR DARI ZOMBI RATA-RATA</p>
-                        <p>Perhatikan cara menggunakan suplai sayur-sayuran dan bijian-bijianmu yang terbatas. Zombi suka sekali dengan otak sampai-sampai mereka rela melompat, berlari, menari, berenang, dan bahkan memakan tanaman untuk masuk ke rumahmu. Buka Almanak untuk mempelajari selengkapnya tentang semua zombi dan tanaman guna membantu perencanaan strategimu.</p>
+                        <p>BERTARUNG LEBIH LAMA, MENJADI LEBIH KUAT</p>
+                        <p>Dapatkan 49 tanaman abadi yang kuat saat Anda maju dan kumpulkan koin untuk membeli siput peliharaan, power-up, dan banyak lagi.</p>
                         
-                        <p>BERTEMPUR LEBIH LAMA, JADI LEBIH KUAT</p>
-                        <p>Dapatkan 49 tanaman tangguh sesuai progresmu dan kumpulkan koin untuk membeli piaraan siput, penguat, dan lainnya.</p>
-                        
-                        <p>TUMBUH SEIRING PERMAINAN</p>
-                        <p>Pamerkan kehebatanmu dalam membasmi zombi dengan meraih 46 pencapaian mengagumkan.</p>
+                        <p>BERKEMBANG BERSAMA GAME ANDA</p>
+                        <p>Pamerkan kehebatan Anda dalam membasmi zombie dengan mendapatkan 46 pencapaian yang luar biasa.</p>
                         
                         <p>PAKET KOIN</p>
-                        <p>Butuh koin untuk barang baru yang bagus? Beli hingga 600.000 koin langsung dari Menu Utama.</p>
+                        <p>Butuh koin untuk barang-barang baru yang hebat? Beli hingga 600.000 koin langsung dari Menu Utama.</p>
                         
-                        <p>*Game orisinal yang bisa diunduh di PC.</p>
+                        <p>*Game PC asli yang dapat diunduh.</p>
                         
-                        <p>Jadilah yang pertama tahu! Dapatkan info tentang promo menarik di EA, plus pembaruan game terbaru, tips &amp; lainnya</p>
+                        <p>Jadilah yang pertama tahu! Dapatkan informasi eksklusif EA tentang penawaran menarik, serta pembaruan game terbaru, kiat, dan lainnya</p>
                         <p>KUNJUNGI KAMI: ea.com</p>
                         <p>IKUTI KAMI: twitter.com/eamobile</p>
                         <p>SUKAI KAMI: facebook.com/eamobile</p>
                         <p>TONTON KAMI: youtube.com/eamobilegames</p>
                         
-                        <p>Memerlukan persetujuan atas Kebijakan Privasi &amp; Kuki dan Perjanjian Pengguna EA.</p>
+                        <p>Membutuhkan persetujuan terhadap Kebijakan Privasi &amp; Cookie EA dan Perjanjian Pengguna.</p>
                         
                         <p>Perjanjian Pengguna: terms.ea.com</p>
-                        <p>Kunjungi http://help.ea.com/ untuk bantuan atau pertanyaan.</p>
+                        <p>Kunjungi https://help.ea.com/ untuk bantuan atau pertanyaan.</p>
                         
-                        <p>EA dapat menghentikan fitur dan layanan online setelah pemberitahuan 30 hari dikirimkan di www.ea.com/1/service-updates</p>
+                        <p>EA dapat menghentikan fitur dan layanan online setelah pemberitahuan 30 hari yang diposting di www.ea.com/1/service-updates</p>
                         
-                        <p>Informasi Penting Konsumen. Aplikasi ini berisi tautan langsung ke Internet.</p>
+                        <p>Informasi Penting untuk Konsumen. Aplikasi ini berisi tautan langsung ke Internet.</p>
         </div>
 
         <div class="ad-box">
@@ -221,9 +211,9 @@
         </div>
 
         <div class="social-notice">
-            <p>Komunitas Modora Official</p>
+            <p>Request Button</p>
             <div class="social-links">
-                <a href="https://modorazone.com/telegram" class="btn-tg"><i class="fa-brands fa-telegram"></i> Join Telegram</a>
+                <a href="../../../../../requests" class="btn-tg" style="background: var(--primary);"><i class="fa-solid fa-code-pull-request"></i> Request App/Game</a>
             </div>
         </div>
 
@@ -231,21 +221,24 @@
             <script>if(typeof renderModoraAd === 'function') renderModoraAd(5);</script>
         </div>
 
-        <div class="section-title" id="download-section" style="margin-top: 15px;"><i class="fa-solid fa-cloud-arrow-down"></i> Area Download</div>
+        <div class="section-title" id="download-section" style="margin-top: 15px;"><i class="fa-solid fa-cloud-arrow-down"></i> Download Area</div>
         
         
-                <div id="dl-wrap-0" style="margin-bottom: 12px;">
-                    <div id="dl-loading-0" style="background: var(--bg-card, #1e293b); border: 1px solid var(--card-border, #334155); border-radius: 16px; padding: 25px 20px; text-align: center; color: var(--text-main, #f8fafc); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
-                        <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 28px; color: var(--primary, #2563eb);"></i>
-                        <span style="font-size: 14px; font-weight: 700;">Mempersiapkan Link... <span id="dl-count-0" style="color: var(--primary, #2563eb); font-size: 18px; font-weight: 800;">10</span>s</span>
-                        <div style="width: 100%; height: 6px; background: rgba(0,0,0,0.5); border-radius: 10px; overflow: hidden; box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);">
-                            <div id="dl-progress-0" style="width: 0%; height: 100%; background: linear-gradient(90deg, var(--primary, #2563eb), var(--accent, #10b981)); transition: width 1s linear; border-radius: 10px;"></div>
+                <div id="dl-wrap-0" style="margin-bottom: 12px; position: relative;" class="no-select-dl">
+                    <div id="dl-loading-0" class="no-select-dl" style="background: rgba(30, 41, 59, 0.85); border: 1px solid rgba(59,130,246,0.4); border-radius: 16px; padding: 30px 20px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 15px; box-shadow: 0 0 30px rgba(59,130,246,0.15); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); position: relative; overflow: hidden; z-index: 1;" oncontextmenu="return false;">
+                        <div style="position: absolute; top: 0; left: -100%; width: 50%; height: 2px; background: linear-gradient(90deg, transparent, var(--primary), transparent); animation: scanline 2s linear infinite;"></div>
+                        <i class="fa-solid fa-cloud-arrow-down" style="font-size: 36px; color: var(--primary); filter: drop-shadow(0 0 10px rgba(59,130,246,0.6));"></i>
+                        <div style="font-size: 14px; font-weight: 800; color: #f8fafc; letter-spacing: 1px; text-transform: uppercase; animation: pulseText 1.5s infinite;">Preparing Link... <span id="dl-count-0" style="color: var(--accent); font-size: 18px; text-shadow: 0 0 8px rgba(16,185,129,0.5);">10</span>s</div>
+                        <div style="width: 90%; height: 6px; background: rgba(0,0,0,0.6); border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05);">
+                            <div id="dl-progress-0" style="width: 0%; height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 1s linear; border-radius: 10px; box-shadow: 0 0 10px rgba(16,185,129,0.8);"></div>
                         </div>
                     </div>
-                    <a href="https://modsfire.com/2vT49nR0474Nw1c" class="btn-download-huge" id="dl-btn-0" style="display: none; animation: appEntry 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;">
-                        <div><span>DOWNLOAD (110 MB)</span></div>
-                        <div class="btn-date">Update: 26 Juni 2026</div>
-                    </a>
+                    
+                    <div class="btn-download-huge no-select-dl" id="dl-btn-0" onclick="window.open('https://yippieshare.com/d/PUqccQByp9', '_blank')" oncontextmenu="return false;" style="display: none; animation: appEntry 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; cursor: pointer; position: relative; z-index: 2;">
+                        <div><span>DOWNLOAD (113.33 MB)</span></div>
+                        <div class="btn-date">Update: December 8, 2026</div>
+                    </div>
+                    
                     <script>
                         setTimeout(() => {
                             let timeLeft = 10;
@@ -273,9 +266,10 @@
                 </div>
         
         <div class="social-notice">
-            <p>Komunitas Modora Official</p>
+            <p>Join the Community</p>
             <div class="social-links">
-                <a href="https://modorazone.com/telegram" class="btn-tg"><i class="fa-brands fa-telegram"></i> Join Telegram</a>
+                <a href="../../../../../whatsapp" class="btn-wa"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                <a href="../../../../../telegram" class="btn-tg"><i class="fa-brands fa-telegram"></i> Telegram</a>
             </div>
         </div>
         
@@ -330,21 +324,22 @@
                 lbImg.src = images[currentIndex].src;
             };
             
-            lb.onclick = (e) => { 
-                if(e.target === lb) lb.classList.remove('show'); 
-            };
+            // Dihapus agar lightbox HANYA BISA ditutup melalui tombol 'X'
+            // lb.onclick = (e) => { 
+            //     if(e.target === lb) lb.classList.remove('show'); 
+            // };
         });
 
         function shareApp() {
             if (navigator.share) {
                 navigator.share({
-                    title: 'Plants vs. Zombies™ MOD APK V3.16.0',
-                    text: 'Download Plants vs. Zombies™ MOD APK V3.16.0 MOD APK terbaru dari MODORA Official!',
+                    title: 'Plants vs. Zombies™ MOD APK V3.19.0',
+                    text: 'Download Plants vs. Zombies™ MOD APK V3.19.0 MOD APK latest version from MODORA Official!',
                     url: window.location.href
                 });
             } else {
                 navigator.clipboard.writeText(window.location.href);
-                alert('Link disalin ke clipboard!');
+                alert('Link copied to clipboard!');
             }
         }
 
@@ -355,7 +350,7 @@
 
             var overlay = document.createElement('div');
             overlay.id = 'modoraAdblockOverlay';
-            overlay.innerHTML = '<div class="modora-premium-card"><div class="modora-icon-header"><i class="fa-solid fa-shield-virus"></i></div><h2 class="modora-title">Pemblokir Iklan Aktif</h2><p class="modora-desc">Situs ini berjalan berkat dukungan iklan. Mohon <span class="modora-highlight">matikan Adblock</span> Anda untuk melanjutkan download.</p><button class="modora-action-card" onclick="location.reload()"><i class="fa-solid fa-rotate-right"></i> Saya sudah mematikan Adblock</button></div>';
+            overlay.innerHTML = '<div class="modora-premium-card"><div class="modora-icon-header"><i class="fa-solid fa-shield-virus"></i></div><h2 class="modora-title">Adblocker Detected</h2><p class="modora-desc">This site relies on ads. Please <span class="modora-highlight">disable your Adblock</span> to continue downloading.</p><button class="modora-action-card" onclick="location.reload()"><i class="fa-solid fa-rotate-right"></i> I have disabled Adblock</button></div>';
             document.body.appendChild(overlay);
             document.body.style.overflow = 'hidden';
         }
